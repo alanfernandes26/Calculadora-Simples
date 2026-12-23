@@ -5,7 +5,7 @@
 
 body{
     margin: 0; 
-    background-color: #9f38e8;
+    background-color: #914bc4;
 }
 
 .container{
@@ -19,7 +19,7 @@ body{
     display: grid;
     grid-template-columns: repeat(4, 75px);
     grid-template-rows: 160px repeat(5, 75px);
-    background-color: #0473b8;
+    background-color: #bb02d3;
     padding: 15px; 
     border-radius: 32px;
     box-shadow: 15px 10px 0px 5px #09090976;
@@ -32,18 +32,21 @@ button{
     border-radius: 32px;
     font-size: 1.5em; 
     border: none; 
-    background-color: #9a0eac;
+    background-color: #580862;
     box-shadow: 5px 5px 10px -3px #000000b0, -5px -5px 15px 3px #00ffc11f;
 }
 
 button:active{
-    background-color: #006f54;
+    background-color: #e02bce;
 }
 
 button:focus{
     outline: none;
 }
 
+#numeroZero{
+    width: 100px;
+}
 .col-2{
     grid-column: span 2;
 }
@@ -60,7 +63,7 @@ button:focus{
     text-align: right; 
     justify-content: space-between; 
     word-break: break-all; 
-    box-shadow: 0px 0px 0px 10px #9a0eac;  
+    box-shadow: 0px 0px 0px 10px #914bc4;  
 }
 
 #valor-atual{

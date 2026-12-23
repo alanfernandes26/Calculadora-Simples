@@ -10,7 +10,8 @@ class Display{
             somar: '+',
             dividir: '/',
             multiplicar: 'x', 
-            subtrair: '-', 
+            subtrair: '-',
+            porcentagem: '%'
         }
     }
 
@@ -27,15 +28,29 @@ class Display{
     }
 
     computar(tipo){
-        this.tipoOperacao !== 'igual' && this.calcular(); 
-        this.tipoOperacao = tipo; 
+
+        if(this.tipoOperacao === "dividir" && parseFloat(this.valorAtual) === 0){
+            this.mostrarErro("Indefinido"); 
+            return; 
+        }
+
+        this.tipoOperacao !== 'igual' && this.calcular();
+        this.tipoOperacao = tipo;
+        
         if(tipo === "igual"){
-            this.exibirValor(); 
+            if(this.valorAtual !== "") this.valorAnterior = "";
+            this.exibirValor();
             return;
         }
+
         this.valorAnterior = this.valorAtual || this.valorAnterior; 
         this.valorAtual = ''; 
         this.exibirValor(); 
+    }
+
+    mostrarErro(mensagem){
+        this.apagarTudo();
+        this.displayValorAtual.textContent = mensagem; 
     }
 
     juntarNumeros(numero){
@@ -45,7 +60,7 @@ class Display{
             this.valorAnterior = ''; 
             this.tipoOperacao = undefined;
         }
-        if(numero === '.' && this.valorAtual.includes('.')) return;
+        if(numero === "." && this.valorAtual === "") numero = "0.";
         this.valorAtual = this.valorAtual.toString() + numero.toString(); 
         this.exibirValor();
     }
@@ -60,6 +75,7 @@ class Display{
         const valorAtual = parseFloat(this.valorAtual); 
 
         if(isNaN(valorAtual) || isNaN(valorAnterior ))return;
-         this.valorAtual = this.calculadora[this.tipoOperacao](valorAnterior, valorAtual).toString(); 
+         const resultado = this.calculadora[this.tipoOperacao](valorAnterior, valorAtual);
+         this.valorAtual = parseFloat(resultado.toPrecision(12)).toString();  
     }
 }
