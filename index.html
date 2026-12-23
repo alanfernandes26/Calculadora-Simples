@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces&display=swap">
+    <link rel="stylesheet" href="index.css">
+    <script src="display.js" type="text/javascript" defer></script>
+    <script src="calculadora.js" type="text/javascript" defer></script>
+    <script src="index.js" type="text/javascript" defer></script>
+</head>
+<body>
+    <section class="container">
+        <section class="calculadora">
+            <section class="display">
+                <section id="valor-anterior"></section>
+                <section id="valor-atual"></section>
+            </section>
+            <button class="col-2" onclick="display.apagarTudo()">C</button>
+            <button onclick="display.apagar()">&larr;</button>
+            <button class="operador" value="dividir">/</button>
+            <button class="numero">7</button>
+            <button class="numero">8</button>
+            <button class="numero">9</button>
+            <button class="operador" value="multiplicar">x</button>
+            <button class="numero">4</button>
+            <button class="numero">5</button>
+            <button class="numero">6</button>
+            <button class="operador" value="subtrair">-</button>
+            <button class="numero">1</button>
+            <button class="numero">2</button>
+            <button class="numero">3</button>
+            <button class="operador" value="somar">+</button>
+            <button class="col-2 numero">0</button>
+            <button class="numero">.</button>
+            <button class="operador" value="igual">=</button>
+        </section>
+    </section>
+</body>
+</html>
